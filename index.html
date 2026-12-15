@@ -1107,6 +1107,14 @@ body{font-size:17px;line-height:1.45}
 #t-mov .card,#t-plan .card{border-color:transparent!important}
 .hero-num{font-variant-numeric:tabular-nums}
 b,.amt{font-variant-numeric:tabular-nums}
+
+/* v93 aire en detalle del instrumento */
+#todaySub{text-align:center;line-height:1.75!important;max-width:34ch;margin:14px auto 0!important}
+.rhy{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#syncl{line-height:1.75!important;padding:18px;margin-top:16px!important}
+#syncl .row{gap:12px}
+#syncl button{flex:1}
+.hero .status{margin-top:18px}
 </style>
 </head>
 <body>
@@ -1977,7 +1985,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v92";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v93";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
