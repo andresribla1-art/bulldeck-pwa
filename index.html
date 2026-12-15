@@ -1372,11 +1372,11 @@ b,.amt{font-variant-numeric:tabular-nums}
         <div class="mute sm" style="margin:6px 0 8px">Opcional. Al registrar un ingreso, BullDeck te propone apartar una parte para ahorro. Siempre te dice cuánto y dónde, y solo se aplica si lo confirmas.</div>
         <label class="rmr"><input type="checkbox" id="wgon"><span>Activar la regla</span></label>
         <div id="wgb" hidden>
-          <label class="rmr"><input type="radio" name="wgm" value="all"><span>Apartar un % de cada ingreso nuevo</span></label>
-          <label class="rmr"><input type="radio" name="wgm" value="raise"><span>Destinar un % de cada aumento de ingresos</span></label>
+          <label class="rmr"><input type="radio" name="wgm" value="all"><span>Págate primero: apartar un % de cada ingreso nuevo</span></label>
+          <label class="rmr"><input type="radio" name="wgm" value="raise"><span>Cuña: destinar un % de cada aumento de ingresos</span></label>
           <div class="mute sm" style="margin:10px 0 6px">Porcentaje</div>
           <input id="wgp" type="number" inputmode="numeric" min="1" max="100" step="1" aria-label="Porcentaje">
-          <div class="mute sm" id="wgx" style="margin-top:8px"></div>
+          <div class="mute sm" id="wgx" style="margin-top:8px"></div><div class="mute sm" style="margin-top:8px">Escalera: si el 10 % hoy no se puede, empieza en 1 % y sube un punto cada mes hasta tu meta. En la Cuña, la referencia es 50 % del aumento y disfrutar el resto.</div>
         </div>
       </details>
     </div>
@@ -1990,7 +1990,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v96";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v98";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
@@ -2385,6 +2385,11 @@ ask("¿Quitar esta operación de la bolsa de riesgo? Tu efectivo se recalcula.",
 function renderPano(c,t){var e=g("panb");if(!e)return;var G=growData(c,t),h="";
 h+=lqRow(T("Margen tras tu plan"),eur(G.exc),G.exc>0?"":"warn",true);
 h+='<div class="mute sm" style="margin-top:2px">'+(G.short>0.004?esc(T("Base del plan: faltan "+eur(G.short)+" para cubrir gastos previstos y tu reserva. Tu saldo libre de hoy está en Hoy.")):T("Base del plan: tras pagos fijos, gasto previsto y reserva. No es tu saldo libre de hoy."))+'</div>';
+var fixM=sm(s.fix),pas=incMix().by.ren||0,lib=fixM>0?Math.round(pas/fixM*100):0,fm=fixM>0?(fondoAmt()/fixM):0;
+h+=lqRow(T("Tasa de libertad"),lib+" %",lib>=100?"ok":"",true);
+h+='<div class="mute sm" style="margin-top:2px">'+T("Tus ingresos pasivos cubren ese porcentaje de tus pagos fijos. Al 100 %, tu tiempo deja de pagar tus gastos.")+'</div>';
+h+=lqRow(T("Fondo de emergencia"),fm.toFixed(1).replace(".",",")+" "+T("meses"),fm>=3?"ok":"warn",true);
+h+='<div class="mute sm" style="margin-top:2px">'+T("Meta sana: 3 a 6 meses de pagos fijos guardados y líquidos.")+'</div>';
 var mix=incMix();
 if(mix.tot>0){var rows="",nk=0,tg=0;GR.map(function(q){return q[0]}).concat("_").forEach(function(k){var v=mix.by[k];if(!(v>0))return;nk++;if(k!="_")tg++;rows+='<div class="lqr"><span>'+esc(k=="_"?T("Sin etiquetar"):T(GRM[k]))+'</span><b>'+eur(v)+'<i>'+Math.round(v/mix.tot*100)+'\u00a0%</i></b></div>'});
 if(tg>0&&rows)h+='<div class="lqh">'+T("Fuentes de ingreso")+'</div>'+rows}
