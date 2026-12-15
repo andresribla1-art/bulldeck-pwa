@@ -1842,7 +1842,7 @@ var goal=cp>0?cp:Math.max(0,dBase+dCarry);goal=Math.round(goal*100)/100;var BK=b
 if(goal>0){var rem=Math.round((goal-spD)*100)/100;te.textContent=eur(Math.max(rem,0));te.className="hero-num num "+(rem<=0?"warn":rem<goal*0.2?"warn":"");
 pc=Math.min(100,spD/goal*100);hc=spD>goal?"warn":spD>goal*0.8?"warn":"";
 if(rem<0){sc="warn";ic="!";stx="Hoy gastaste "+eur(-rem)+" de más. Lo descontamos de los próximos días."}else if(rem<goal*0.2){sc="warn";ic="!";stx="Ajustado: te quedan "+eur(rem)+" hoy."}else{sc="ok";ic="✓";stx="Vas bien. Aún tienes margen hoy."}
-g("todaySub").innerHTML="Gastado hoy "+eur(spD)+" de "+eur(goal)+(cp>0?"":(dCarry>=0.01?"<br>Incluye acumulado de días anteriores: +"+eur(dCarry):(dCarry<=-0.01?"<br>Incluye lo que te pasaste antes: −"+eur(-dCarry):"")))+(bigS>0?"<br>Aparte (Comida, Compras personales o únicos): "+eur(bigS)+" · usa su propia partida":"")+(cp>0&&dl>1?"<br>A este tope, máx. "+eur(cp*(dl-1))+" en los "+(dl-1)+((dl-1)==1?" día restante":" días restantes"):"")}
+g("todaySub").innerHTML="Gastado hoy "+eur(spD)+" de "+eur(goal)+(cp>0?"":(dCarry>=0.01?"<br>Incluye acumulado de días anteriores: +"+eur(dCarry):(dCarry<=-0.01?"<br>Incluye lo que te pasaste antes: −"+eur(-dCarry):"")))+(cp>0&&dl>1?"<br>A este tope, máx. "+eur(cp*(dl-1))+" en los "+(dl-1)+((dl-1)==1?" día restante":" días restantes"):"")}
 else{te.textContent=eur(0);te.className="hero-num num warn";sc="warn";ic="!";stx=fr<0?"Tu saldo no alcanza para tus pagos y tu ahorro del mes.":(dB-dS>0.004?(BK?"Tu margen diario se usó en días anteriores, por ejemplo por gastos extra o viajes. Mira abajo lo que aún tienes libre antes de gastar.":"Tu margen diario se usó en días anteriores, por ejemplo por gastos extra o viajes."):(BK?"Ya usaste todo tu margen diario de este mes. Mira abajo lo que aún tienes libre antes de gastar.":"Ya usaste todo tu margen diario de este mes."));g("todaySub").textContent="Hoy llevas gastado "+eur(spD)+(bigS>0?" · aparte "+eur(bigS):"");pc=spD>0?100:0;hc=fr<0&&sp>0?"bad":(spD>0?"warn":"")}
 var tkg=g("ticks"),N=54;if(!tkg.firstChild){var th="";for(var q=0;q<N;q++){var an=(135+q*270/(N-1))*Math.PI/180;th+='<line x1="'+(120+110*Math.cos(an)).toFixed(2)+'" y1="'+(120+110*Math.sin(an)).toFixed(2)+'" x2="'+(120+(q%9==0?120:115)*Math.cos(an)).toFixed(2)+'" y2="'+(120+(q%9==0?120:115)*Math.sin(an)).toFixed(2)+'"/>'}tkg.innerHTML=th}
 var fr0=Math.max(0,Math.min(1,1-pc/100)),gfe=g("gfill");gfe.setAttribute("stroke-dasharray",(75*(hc=="bad"&&goal>0?1:fr0)).toFixed(2)+" 100");gfe.setAttribute("class","gfill "+hc);
@@ -1859,7 +1859,7 @@ hn.textContent=hint;g("hz").textContent=fr<0?"Todo el mes: lo que ya recibiste n
 var sy,scl="mute";if(!s.sync){sy="Aún no has cuadrado con tu banco."}else{var dd0=Math.floor((Date.now()-s.sync)/86400000);sy="Cuadrado con tu banco: "+(dd0<=0?"hoy":"hace "+dd0+(dd0==1?" día":" días"));if(dd0>=7)scl="warn"}
 var recInc=sm(s.inc.filter(function(x){return x.r})),paidFix=sm(s.fix.filter(function(x){return x.p})),allExp=sm(s.exp),calcBal=s.start+recInc-allExp-paidFix;
 sy+="<br>"+T("Cuadra con tu registro")+": "+eur(s.start)+" + "+eur(recInc)+" − "+eur(allExp)+" − "+eur(paidFix)+" = <b>"+eur(calcBal)+"</b>"+(Math.abs(calcBal-c.bal)>0.004?" · "+T("diferencia")+" "+eur(c.bal-calcBal):" ✓");
-g("syncl").innerHTML='<span class="'+scl+'">'+sy+'</span> <button class="lnk" data-act="gosync">Cuadrar</button> <button class="lnk" data-act="gosnap">Foto de saldo</button>';
+g("syncl").innerHTML='<details class="fold"><summary><span class="sumw">'+T("Cuadre")+(Math.abs(calcBal-c.bal)>0.004?"":" ✓")+'</span><span class="sumv">'+T("solo si algo no calza")+'</span></summary><div style="margin-top:12px"><span class="'+scl+'">'+sy+'</span><div class="row" style="margin-top:12px"><button class="lnk" data-act="gosync">Cuadrar</button><button class="lnk" data-act="gosnap">Foto de saldo</button></div></div></details>';
 var pendFix=s.fix.filter(function(f){return !f.p}).sort(function(a,b){return a.d-b.d}),nx=pendFix[0],nh,dd=nx?nx.d-t.d:99;
 if(nx){var totFix=pendFix.reduce(function(a,f){return a+f.a},0);
 nh='<div class="mute sm">Próximo por urgencia</div><div class="row" style="margin:6px 0"><b>'+T("Comprometido")+'</b><b>'+eur(totFix)+'</b></div><div class="mute sm" style="margin-bottom:10px">'+T("Te queda después de pagar todo")+': <b class="'+(c.bal-totFix<0?"bad":"ok")+'">'+eur(c.bal-totFix)+'</b></div>';
@@ -1990,7 +1990,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v95";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v96";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
