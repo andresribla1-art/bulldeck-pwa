@@ -1074,6 +1074,19 @@ body.demoon{padding-top:calc(40px + env(safe-area-inset-top,0px))}
 nav{grid-template-columns:repeat(2,minmax(0,1fr)) 64px repeat(2,minmax(0,1fr))}
 nav button{min-width:0;padding:0 2px;font-size:clamp(.6875rem,3.4vw,.8125rem);letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip}
 @media(min-width:700px){nav{grid-template-columns:repeat(2,minmax(0,1fr)) 76px repeat(2,minmax(0,1fr))}nav button{font-size:.8125rem}}
+
+/* ===== v78 · sistema de diseño BD-01 ===== */
+:root{--bg:#050506;--card:#101114;--ink:#F4F5F7;--mute:#AAB0B7;--line:#24272E;--line2:#34383F;--fill:#14161A;--tint:#E6E8EB;--acc:#F4F5F7;--acc2:#AAB0B7;--ok:#F4F5F7;--okf:#E6E8EB;--track:#26292F;--mat:rgba(8,9,10,.96);--sheet:#121317;--hair:#34383F;--edge:#24272E;--glow1:transparent;--glow2:transparent;--grid:transparent;--ring:rgba(230,232,235,.18)}
+body,h1,.line b,button,input,select,textarea{font-family:"DIN Alternate","Bahnschrift","Avenir Next","Helvetica Neue",Arial,sans-serif}
+.card,.rep{border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#14161A,#0E0F12);padding:20px;margin-bottom:16px}
+input,select,textarea,button.go,button.alt,.status{border-radius:14px}
+.bar,.bar i{border-radius:999px}
+.brandbar{display:flex;align-items:center;gap:12px;padding:14px 0 4px}
+.brandbar .hmark{width:54px;height:52px;color:#E6E8EB;flex:none}
+.brandbar h1{border:0;padding:0;margin:0;font-size:1.125rem;letter-spacing:.3em}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+nav button{font-size:.6875rem;letter-spacing:.14em}
 </style>
 </head>
 <body>
@@ -1932,7 +1945,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v77";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v78";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
