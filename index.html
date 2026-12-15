@@ -1096,6 +1096,17 @@ nav button{font-size:.6875rem;letter-spacing:.14em}
 
 .obdial .emblem{width:min(210px,58vw);height:auto;color:#E6E8EB}
 .obh1{text-transform:uppercase;letter-spacing:.01em}
+
+/* v91 escala unica y menos cajas */
+body{font-size:17px;line-height:1.45}
+.eyebrow,.obl{font-size:11px!important;letter-spacing:.14em}
+.mute,.sm,small{font-size:13px!important}
+.card h2,.sumw{font-size:17px!important;font-weight:600}
+.row,.line,.item{font-size:15px}
+.card{border-color:transparent!important;background:linear-gradient(180deg,#121317,#0D0E11)!important}
+#t-mov .card,#t-plan .card{border-color:transparent!important}
+.hero-num{font-variant-numeric:tabular-nums}
+b,.amt{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1130,7 +1141,7 @@ nav button{font-size:.6875rem;letter-spacing:.14em}
       <div class="hz creep" id="crp" hidden></div>
       <div class="hz" id="clr" hidden></div>
     </div>
-    <div class="card" id="weekcard"><span class="eyebrow">Tu semana</span><div class="mute sm" id="wsum" style="margin-top:6px"></div><div class="wbars" id="wbars"></div></div>
+    <div class="card" id="weekcard"><details class="fold top"><summary><span class="sumw">Tu semana</span><span class="sumv" id="wsum"></span></summary><div class="wbars" id="wbars" style="margin-top:14px"></div></details></div>
     <div class="card" id="next"></div>
     <div class="card" id="cap" hidden></div>
     <div class="card" id="liqcard"><details class="fold top" id="liqf"><summary><span class="sumw">Liquidez real</span><span class="sumv" id="liqs"></span></summary><div id="liqb"></div><div class="hz">Hoy: tu efectivo menos lo que ya está comprometido. No cuenta ingresos por llegar.</div></details></div>
@@ -1966,7 +1977,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v90";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v92";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
@@ -2359,8 +2370,8 @@ g("rkl").addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 ask("¿Quitar esta operación de la bolsa de riesgo? Tu efectivo se recalcula.","Quitar",function(){R.tx=R.tx.filter(function(y){return y!==x});save();render();toast("Quitado",function(){R.tx.push(x)})})});
 
 function renderPano(c,t){var e=g("panb");if(!e)return;var G=growData(c,t),h="";
-h+=lqRow("Lo que sobra",eur(G.exc),G.exc>0?"":"warn",true);
-h+='<div class="mute sm" style="margin-top:2px">'+(G.short>0.004?esc(T("Faltan "+eur(G.short)+" para cubrir gastos previstos y tu reserva.")):T("Libre tras pagos fijos, gasto previsto y reserva de seguridad."))+'</div>';
+h+=lqRow(T("Margen tras tu plan"),eur(G.exc),G.exc>0?"":"warn",true);
+h+='<div class="mute sm" style="margin-top:2px">'+(G.short>0.004?esc(T("Base del plan: faltan "+eur(G.short)+" para cubrir gastos previstos y tu reserva. Tu saldo libre de hoy está en Hoy.")):T("Base del plan: tras pagos fijos, gasto previsto y reserva. No es tu saldo libre de hoy."))+'</div>';
 var mix=incMix();
 if(mix.tot>0){var rows="",nk=0,tg=0;GR.map(function(q){return q[0]}).concat("_").forEach(function(k){var v=mix.by[k];if(!(v>0))return;nk++;if(k!="_")tg++;rows+='<div class="lqr"><span>'+esc(k=="_"?T("Sin etiquetar"):T(GRM[k]))+'</span><b>'+eur(v)+'<i>'+Math.round(v/mix.tot*100)+'\u00a0%</i></b></div>'});
 if(tg>0&&rows)h+='<div class="lqh">'+T("Fuentes de ingreso")+'</div>'+rows}
@@ -2656,7 +2667,7 @@ g("advon").addEventListener("change",function(){s.adv=g("advon").checked;save();
 var FOS={p:{open:["ritf","bolf"],shut:["liqf","rkd","ptd","snd0"],hl:["ritf","bolf"]},e:{open:["liqf","rkd","ptd","snd0"],shut:["ritf","bolf"],hl:["liqf","rkd","ptd","snd0"]}};
 function foGet(){return s.fo=="p"||s.fo=="e"?s.fo:""}
 function foFolds(f){var D=FOS[f];if(!D)return;D.open.forEach(function(i){var e=g(i);if(e)e.open=true});D.shut.forEach(function(i){var e=g(i);if(e)e.open=false})}
-var FOK=null,HORD={e:["exec","liqcard","next","hero","cap","ritcard","bolcard"],p:["hero","next","cap","liqcard","ritcard","bolcard","exec"]};
+var FOK=null,HORD={e:["exec","liqcard","next","hero","cap","ritcard","weekcard","bolcard"],p:["hero","next","cap","liqcard","ritcard","weekcard","bolcard","exec"]};
 function foOrder(f){var k=f=="e"?"e":"p";if(FOK===k)return;FOK=k;var par=g("t-hoy");HORD[k].forEach(function(id){var e=g(id);if(e)par.appendChild(e)})}
 function renderExec(c,t){var e=g("exec");if(foGet()!="e"){e.hidden=true;e.innerHTML="";return}
 var D=liqData(c,t),cl=D.free<0?"bad":(c.bal>0&&D.free<c.bal*0.1?"warn":""),pc=c.bal>0?Math.min(100,Math.max(0,D.com/c.bal*100)):(D.com>0?100:0),rwt="–",rc="",f=rwFmt(D.dAll);
