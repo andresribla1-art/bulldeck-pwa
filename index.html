@@ -1943,7 +1943,12 @@ else{var fp=c.pf-bl;if(bl+pnd>=c.pf){cl_="s-warn";ic_="!";tx="Faltan "+eur(fp)+"
 ps.className="status "+cl_;ps.innerHTML='<span class="ic">'+ic_+'</span>'+esc(tx)})();
 g("inc").innerHTML=group(s.inc,"inc","r","Por llegar","Ya llegaron");
 g("fix").innerHTML=group(s.fix,"fix","p","Por pagar","Pagados");
-renderPr();renderAl();renderFc(c,M);renderCp();renderPt(c);renderLiq(c,t);renderRk(c);renderGv(c,t);renderPano(c,t);renderSn();renderTp();g("bkh").hidden=!(s.rep&&s.rep.length);g("repw").hidden=!(s.rep&&s.rep.length);renderFo();renderExec(c,t);renderPj(c,t);renderRs(c,t);renderCl();renderWg();renderAdv();renderBkn();renderWeek(t);renderFx();g("res").innerHTML=s.res.map(function(i){return itemRow(i,"res")}).join("")||'<div class="mute">Nada por ahora.</div>';
+renderPr();renderAl();renderFc(c,M);renderCp();renderPt(c);renderLiq(c,t);renderRk(c);renderGv(c,t);renderPano(c,t);renderSn();renderTp();g("bkh").hidden=!(s.rep&&s.rep.length);g("repw").hidden=!(s.rep&&s.rep.length);renderFo();renderExec(c,t);renderPj(c,t);renderRs(c,t);renderCl();renderWg();renderAdv();renderBkn();renderWeek(t);
+if(s.start===0&&!s.inc.length&&!s.exp.length){var st=g("status");if(st)st.innerHTML='<button class="go" type="button" onclick="document.getElementById(\'obre\').click()">'+T("Configurar BullDeck en 1 minuto")+'</button>'}
+var pendI=s.inc.filter(function(i){return !i.r}),recI=s.inc.filter(function(i){return i.r});
+if(pendI.length&&recI.length){var nx=g("next");if(nx&&!g("dupwarn")){var dw=document.createElement("div");dw.id="dupwarn";dw.className="mute sm";dw.style.marginTop="10px";dw.textContent=T("Ojo: tienes ingresos esperados y recibidos. Si es el mismo dinero, marca el esperado como recibido en vez de anotarlo otra vez.");nx.appendChild(dw)}}
+if(!window.__mesFold){window.__mesFold=1;var ds=document.querySelectorAll("#t-mes details.fold");for(var di=2;di<ds.length;di++)ds[di].removeAttribute("open")}
+renderFx();g("res").innerHTML=s.res.map(function(i){return itemRow(i,"res")}).join("")||'<div class="mute">Nada por ahora.</div>';
 var l=s.exp.slice();(s.ccx||[]).forEach(function(x){var y={};for(var q in x)y[q]=x[q];y.cx=1;l.push(y)});(s.ns||[]).forEach(function(k){if(k.indexOf(s.m+"-")!==0)return;var dn=+k.slice(s.m.length+1);if(dn>=1&&!l.some(function(e){return e.d==dn}))l.push({ns:k,d:dn,a:0,id:0})});
 var qt=nrm(qf).split(/\s+/).filter(Boolean),fil=qt.length>0;
 if(fil)l=l.filter(function(e){if(e.ns)return false;var hs=hay(e);return qt.every(function(w){return hs.indexOf(w)>=0})});
@@ -2025,7 +2030,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v102";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v103";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
