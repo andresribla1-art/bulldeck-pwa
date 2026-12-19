@@ -4,35 +4,40 @@
 
 **Tu meta. Tu dinero. Tu control.**
 
-BullDeck is a local-first personal finance app I built for my own daily use and use every day. It answers one question clearly: how much can I spend today without putting my fixed payments at risk?
+BullDeck is an app for my personal money. I made it for myself and I use it every day. It answers one question for me: how much can I spend today without problems with my fixed payments?
 
 **Try it:** https://andresribla1-art.github.io/bulldeck-pwa/
 
-No account. No cloud. No bank credentials. Your data stays on your device.
+It has no account and no cloud. It does not ask for bank passwords. My data stays on my phone.
 
-## Why local-first
+![BullDeck today screen with sample data](docs/bulldeck-today.png)
 
-Most finance apps ask for bank logins, subscriptions and your data on their servers. BullDeck takes the opposite route. Everything lives in your browser storage on your device, works offline as an installed PWA, and can be exported and imported by you at any time. Control over your money should not require giving control over your data.
+This is the today screen with sample data. My real data never leaves my phone.
+
+## Why I made it like this
+
+Most apps for money ask you to connect your bank and save your data on their servers. I did not want that for my own money. In BullDeck everything is saved in the browser of your device. It works without internet when you install it. And you can export your data and import it again when you want.
 
 ## What it does
 
-- Shows a clear daily amount based on your real liquidity, not just your bank balance.
-- Pay yourself first, as a habit you can activate or pause.
-- Tracks streaks and your next 30 days of fixed payments, debts and subscriptions.
-- Reconciles with your bank balance when you choose to check it.
-- Exports and imports your data, so you are never locked in.
-- Interface in Spanish, English and German, following your device language.
+- It shows how much you can spend today. It is not only your bank balance, because some of that money is already for fixed payments.
+- You can save first, before you spend. You can turn this on or pause it.
+- It shows your next 30 days: fixed payments, debts and subscriptions.
+- It counts the days you use it in a row.
+- You can compare the number in the app with your real bank balance when you want to check.
+- You can export and import your data. Your data is yours.
+- It works in Spanish, English and German, with the language of your device.
 
-## Honest limits
+## What you need to know
 
-- Data lives in the browser of each device. The installed app and the browser keep separate storage, so moving data means exporting and importing a copy.
-- Backups are files you keep. There is no server copy to recover from.
-- PDF import only works with text-based statements.
-- BullDeck is a personal organisation tool. It is not financial advice and it never moves money.
+- The data is in the browser of each device. The installed app and the browser do not share the same data. To move your data, you export it in one place and import it in the other.
+- Your backup is a file that you keep. There is no copy on a server.
+- The PDF import only works with statements that have text.
+- BullDeck helps you order your money. It is not financial advice and it never moves your money.
 
-## My role
+## My part
 
-Product decisions, financial rules, design criteria and daily testing are mine. Implementation was done with AI assistance, reviewed and corrected against real daily use. The pitbull is the brand essence, inspired by Gordon, my dog in Peru.
+The product decisions, the money rules, the design and the daily tests are mine. I built it with help from AI and I corrected it with my real use, day by day. The pitbull is the logo of BullDeck. It comes from Gordon, my dog in Peru.
 
 Felix Rios · https://www.linkedin.com/in/frios05
 
