@@ -3759,7 +3759,7 @@ html body.grises #sheet .bdrow button[aria-expanded="true"]{border-color:#4A4A4A
 <script>
 (function(){
 var KEY="presupuesto-v3";
-var CATS=[["c","Comida",58],["h","Casa e higiene",8],["s","Social y antojos",22],["m","Movilidad",4],["p","Compras personales",8],["o","Otros",0]];var DAILY=["h","s","m"];var DESC={c:"Compra semanal del súper",h:"Limpieza, higiene y cosas del cuarto",s:"Salidas, snacks y antojos",m:"Transporte fuera del Deutschlandticket: scooter, taxi, tren",p:"Ropa, accesorios y suplementos"};
+var CATS=[["c","Comida",50],["h","Casa e higiene",10],["s","Social y antojos",15],["m","Movilidad",5],["p","Compras personales",10],["o","Otros",10]];var DAILY=["h","s","m"];var DESC={c:"Compra semanal del súper",h:"Limpieza, higiene y cosas del cuarto",s:"Salidas, snacks y antojos",m:"Transporte fuera del Deutschlandticket: scooter, taxi, tren",p:"Ropa, accesorios y suplementos"};
 var NAMES={c:"Comida",h:"Casa e higiene",s:"Social y antojos",l:"Antojos (antes)",i:"Emergencias (antes)",m:"Movilidad",p:"Compras personales",o:"Otros"};
 var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 /* ===== v54 i18n + formatos regionales =====
@@ -4098,7 +4098,7 @@ function openIncome(){openItem(null);g("ity").value="ir";g("itt").textContent="A
 function removeItem(k,id){var arr=s[k],ix=arr.map(function(i){return String(i.id)}).indexOf(String(id));if(ix<0)return;var it=arr.splice(ix,1)[0];
 save();render();toast(k=="exp"?"Gasto eliminado":"Eliminado",function(){s[k].splice(ix,0,it)})}
 
-var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v166";
+var ABK="presupuesto-autobk",ABK0="presupuesto-autobk0",BLD="bulldeck-build",BUILD="v167";
 function abkGet(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");return(o&&o.d&&o.t)?o:null}catch(e){return null}}
 function abkInit(){try{var raw=localStorage.getItem(KEY);if(!raw||raw.length>1200000)return;var now=Date.now(),a=abkGet(ABK),b=localStorage.getItem(BLD);
 if(b!==BUILD){try{localStorage.setItem(ABK0,JSON.stringify({t:now,b:b||"",d:raw}))}catch(e){}try{localStorage.setItem(BLD,BUILD)}catch(e){}}
@@ -4850,7 +4850,7 @@ if(sp>=b){o.out=t.d;o.late=true}else if(o.proj>b&&rate>0){var dy=Math.floor((b-s
 return o}
 var dB=0,dS=0,dh=0;CATS.forEach(function(x){if(DAILY.indexOf(x[0])>=0){dB+=M*x[2]/100;dS+=c.sp[x[0]];dh+=(hs[x[0]]||0)}});
 var dd2=one("d","Día a día",dB,dS);if(nh>0){var cur2=dS/el,hist2=dh/hd,r2_=wc*cur2+(1-wc)*hist2;dd2.rate=r2_;dd2.proj=dS+r2_*rem;dd2.out=0;if(dB>0){if(dS>=dB){dd2.out=t.d;dd2.late=true}else if(dd2.proj>dB&&r2_>0){var dy2=Math.floor((dB-dS)/r2_);dd2.out=Math.min(t.dm,t.d+dy2);if(dd2.out>=t.dm-1)dd2.out=0}}}
-rows.push(dd2);rows.push(one("c","Comida",M*58/100,c.sp.c));rows.push(one("p","Compras personales",M*8/100,c.sp.p));
+rows.push(dd2);rows.push(one("c","Comida",M*50/100,c.sp.c));rows.push(one("p","Compras personales",M*10/100,c.sp.p));
 rows.forEach(function(r){by[r.k]=r});return{rows:rows,by:by,nh:nh,el:el,ok:ok,rem:rem}}
 function renderFc(c,M){var t=tinfo(),F=fcData(c,t,M),el=g("fcl"),h="";
 var fw=g("fcw");if(fw)fw.hidden=true;
@@ -5088,8 +5088,8 @@ function pc(rem,b){return b>0?rem/b*100:0}
 function techo(sp,b){if(!(b>0))return "";var u=Math.round(sp/b*100);return " · "+u+"% "+T("del techo")+(u>=100?" · "+T("techo superado"):u>=80?" · "+T("cerca del techo"):"")}
 var FCx=fcData(c,tinfo(),M),fw=function(k,base){var r=FCx.by[k];return r&&r.out?base+' · <span class="warn">se agota el día '+r.out+"</span>":base};
 var rd=dB-dS;h+=bolTile("Día a día",eur(rd),fw("d","de "+eur(dB)+" · gastado "+eur(dS)),pc(rd,dB),fl(rd,dB)||(FCx.by.d&&FCx.by.d.out?"warn":""));
-var cb=M*58/100,rc=cb-c.sp.c;h+=bolTile("Comida",eur(rc),fw("c","de "+eur(cb)+" · gastado "+eur(c.sp.c)),pc(rc,cb),fl(rc,cb)||(FCx.by.c&&FCx.by.c.out?"warn":""));
-var pb=M*8/100,rp=pb-c.sp.p;h+=bolTile("Compras personales",eur(rp),fw("p","de "+eur(pb)+" · gastado "+eur(c.sp.p)),pc(rp,pb),fl(rp,pb)||(FCx.by.p&&FCx.by.p.out?"warn":""));
+var cb=M*50/100,rc=cb-c.sp.c;h+=bolTile("Comida",eur(rc),fw("c","de "+eur(cb)+" · gastado "+eur(c.sp.c)),pc(rc,cb),fl(rc,cb)||(FCx.by.c&&FCx.by.c.out?"warn":""));
+var pb=M*10/100,rp=pb-c.sp.p;h+=bolTile("Compras personales",eur(rp),fw("p","de "+eur(pb)+" · gastado "+eur(c.sp.p)),pc(rp,pb),fl(rp,pb)||(FCx.by.p&&FCx.by.p.out?"warn":""));
 var ft=sm(s.fix);h+=bolTile("Fijos",eur(c.pf),ft>0?"pagado "+eur(c.fixP)+" de "+eur(ft):"sin pagos fijos",ft>0?c.fixP/ft*100:0,"");
 var ap=s.res.filter(function(r){return r.mv&&!r.f&&!r.pr}),at=sm(ap),am=sm(ap.filter(function(r){return r.p}));if(at>0)h+=bolTile("Apartados",eur(am),"de "+eur(at)+" este mes",am/at*100,"");
 var pl=(s.pr||[]).filter(function(p){return !p.done});if(pl.length){var pa=0,pt=0,pq=0;pl.forEach(function(p){pa+=prAcc(p);pt+=p.t;if(p.ap)pq+=prCuota(p)});h+=bolTile("Periódicos",eur(pa),"de "+eur(pt)+(pq>0.004?" · "+eur(pq)+" / mes":""),pt>0?pa/pt*100:0,"")}
